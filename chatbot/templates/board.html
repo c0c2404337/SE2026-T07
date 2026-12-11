@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}掲示板{% endblock %}
+{% block body %}
+<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">掲示板</h2><a class="btn small" href="{{ url_for('board_new') }}">質問を投稿する</a></div>
+<p class="sub">分からないことは、住民に質問できます。投稿者はニックネームで表示されます。</p>
+{% if rows %}<ul class="list">
+{% for q in rows %}<li>
+  <a class="t" href="{{ url_for('question', qid=q.id) }}">{{ q.title }}</a>
+  <div class="sub"><span class="tag {{ 'res' if q.role=='resident' else ('stf' if q.role=='staff' else 'new') }}">{{ ROLE[q.role] }}</span>{{ q.nickname }} / {{ q.created }} / 回答 {{ q.n }}件</div>
+</li>{% endfor %}</ul>
+{% else %}<p style="margin:0">まだ質問がありません。</p>{% endif %}
+</section>
+{% endblock %}

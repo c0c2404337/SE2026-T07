@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}八王子 くらし相談{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><div class="in">
+  <div class="top">
+    <h1><a href="/">八王子 くらし相談</a></h1>
+    <div class="user">
+      {% if me %}{{ me.nickname }}({{ ROLE[me.role] }})<br><a href="{{ url_for('logout') }}">ログアウト</a>
+      {% else %}<a href="{{ url_for('login') }}">ログイン</a>{% endif %}
+    </div>
+  </div>
+  <nav>
+    <a href="{{ url_for('chat') }}">AIに相談</a>
+    <a href="/">検索</a>
+    <a href="{{ url_for('info') }}">公式情報</a>
+    <a href="{{ url_for('board') }}">掲示板</a>
+    <a href="{{ url_for('coupons') }}">クーポン</a>
+    {% if me %}<a href="{{ url_for('notifications') }}">通知{% if unread %}<span class="badge">{{ unread }}</span>{% endif %}</a>
+    <a href="{{ url_for('profile') }}">プロフィール</a>{% endif %}
+    {% if me and me.role == 'staff' %}<a href="{{ url_for('admin') }}">更新管理</a>{% endif %}
+  </nav>
+</div></header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}{% for c, m in msgs %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}{% endwith %}
+  {% if ad %}<div class="ad"><b>広告</b>{{ ad.shop }}:{{ ad.title }}(〜{{ ad.end_date }}) <a href="{{ url_for('coupons') }}">クーポンを見る</a></div>{% endif %}
+  {% block body %}{% endblock %}
+  <p class="note">公式情報は、八王子市・自治会が提供する情報をもとにしています。(試作版)<br><a href="{{ url_for('terms') }}">利用規約</a></p>
+</main>
+</body>
+</html>

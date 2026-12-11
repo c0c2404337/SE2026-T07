@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ q.title }}{% endblock %}
+{% block body %}
+<section class="card">
+  <h2>{{ q.title }}</h2>
+  <div class="sub"><span class="tag {{ 'res' if q.role=='resident' else ('stf' if q.role=='staff' else 'new') }}">{{ ROLE[q.role] }}</span>{{ q.nickname }} / {{ q.created }}</div>
+  <p class="pre">{{ q.body }}</p>
+  {% if me and me.id != q.user_id %}<form class="report" method="post" action="{{ url_for('report', kind='question', tid=q.id) }}"><input type="hidden" name="reason" value="不適切な投稿"><button type="submit">通報する</button></form>{% endif %}
+</section>
+<section class="card"><h2>回答 {{ ans|length }}件</h2>
+{% for a in ans %}
+  <div style="padding:10px 0;border-top:1px solid var(--line)">
+    <div class="sub"><span class="tag {{ 'res' if a.role=='resident' else 'stf' }}">{{ ROLE[a.role] }}</span>{{ a.nickname }} / {{ a.created }}</div>
+    <p class="pre" style="margin:6px 0">{{ a.body }}</p>
+    <div class="row"><span class="score">役に立った {{ a.score }}</span>
+    {% if me and me.id != a.user_id %}<form class="inline" method="post" action="{{ url_for('rate', aid=a.id) }}"><button class="small ghost" type="submit">{{ '評価を取り消す' if a.id in rated else '役に立った' }}</button></form>
+    <form class="report" method="post" action="{{ url_for('report', kind='answer', tid=a.id) }}"><input type="hidden" name="reason" value="不適切な投稿"><button type="submit">通報する</button></form>{% endif %}</div>
+  </div>
+{% else %}<p class="sub" style="margin:0">まだ回答がありません。</p>{% endfor %}
+</section>
+{% if me and me.role in ('resident','staff') %}
+<section class="card"><h2>回答する</h2>
+<form method="post" action="{{ url_for('answer', qid=q.id) }}">
+  <textarea name="body" maxlength="1000" required></textarea>
+  <button class="block" type="submit">回答を投稿する</button>
+</form></section>
+{% elif me %}<p class="sub">回答できるのは、居住者と更新担当者です。</p>
+{% else %}<p class="sub"><a href="{{ url_for('login') }}">ログイン</a>すると、回答や評価ができます。</p>{% endif %}
+{% endblock %}

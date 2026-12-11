@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card"><h2>{{ '公式情報を編集' if a else '公式情報を新規登録' }}</h2>
+<form method="post">
+  <label style="margin-top:0">種類</label>
+  <select name="kind"><option value="rule" {% if a and a.kind=='rule' %}selected{% endif %}>生活ルール</option><option value="event" {% if a and a.kind=='event' %}selected{% endif %}>イベント</option></select>
+  <label>テーマ</label><input type="text" name="topic" value="{{ a.topic if a else '' }}">
+  <label>キーワード(カンマ区切り)</label><input type="text" name="keywords" value="{{ a.keywords if a else '' }}">
+  <label>内容</label><textarea name="content">{{ a.content if a else '' }}</textarea>
+  <label>出典</label><input type="text" name="source" value="{{ a.source if a else '' }}">
+  <label>更新日(例:2026-12-10)</label><input type="text" name="updated" value="{{ today }}">
+  <label>更新内容のメモ</label><input type="text" name="note">
+  <button class="block" type="submit">保存する</button>
+</form></section>
+{% endblock %}

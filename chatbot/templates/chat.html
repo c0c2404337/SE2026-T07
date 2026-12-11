@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}AI に相談 | 八王子 くらし相談{% endblock %}
+{% block body %}
+<section class="card chatbox">
+  <div class="row" style="justify-content:space-between">
+    <h2 style="margin:0">AI に相談</h2>
+    <form class="inline" method="post" action="{{ url_for('chat_reset') }}"><button class="small ghost" type="submit">会話をリセット</button></form>
+  </div>
+  <p class="sub" style="margin:4px 0 10px">回答のしくみ:{{ engine }}。回答は公式情報をもとにし、出典を表示します。</p>
+  <div class="msgs">
+    {% if not msgs %}
+    <div class="bubble bot">こんにちは。八王子での暮らしについて、分からないことを聞いてください。<br>例:「ごみ袋はどこで買える?」「モバイルバッテリーの捨て方は?」</div>
+    {% endif %}
+    {% for m in msgs %}
+      {% if m.role == 'user' %}<div class="bubble me">{{ m.text }}</div>
+      {% else %}<div class="bubble bot"><span class="pre">{{ m.text }}</span>
+        {% if m.sources %}<div class="srcs">{% for s in m.sources %}
+          <div>📄 {% if s.id %}<a href="{{ url_for('info_detail', aid=s.id) }}">{{ s.topic }}</a>{% else %}{{ s.topic }}{% endif %}
+          <span class="sub">出典:{{ s.source }}{% if s.updated %} / 更新日:{{ s.updated }}{% endif %}</span></div>{% endfor %}</div>{% endif %}
+        <div class="sub" style="margin-top:4px">{{ m.mode }} / {{ m.seconds }}秒</div>
+        {% if not m.sources %}<a class="btn small" style="margin-top:8px" href="{{ url_for('board_new') }}">掲示板で住民に質問する</a>{% endif %}
+      </div>{% endif %}
+    {% endfor %}
+    <span id="end"></span>
+  </div>
+  <div class="chips" style="margin:12px 0 4px">
+    {% for t in ['ごみ袋はどこで買える?','粗大ごみの出し方は?','モバイルバッテリーの捨て方は?','転入届はいつまで?','避難場所を知りたい'] %}
+    <form class="inline" method="post"><input type="hidden" name="q" value="{{ t }}"><button class="chipbtn" type="submit">{{ t }}</button></form>{% endfor %}
+  </div>
+  <form method="post" class="sendrow">
+    <input type="text" name="q" placeholder="メッセージを入力" maxlength="500" required autofocus>
+    <button type="submit">送信</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card">
+  <form method="get" action="/">
+    <label for="q" style="margin-top:0">キーワードで公式情報を探す</label>
+    <textarea id="q" name="q" placeholder="例:燃えるごみの分別方法を知りたい">{{ q }}</textarea>
+    <button class="block" type="submit">検索する</button>
+  </form>
+  <p class="hint">よくある質問</p>
+  <div class="chips">
+    <a href="/?q=ごみ袋">ごみ袋</a>
+    <a href="/?q=粗大ごみ">粗大ごみ</a>
+    <a href="/?q=自治会">自治会</a>
+    <a href="/?q=避難">防災・避難</a>
+    <a href="/?q=転入">転入の手続き</a>
+    <a href="/?q=イベント">イベント</a>
+    <a href="{{ url_for('chat') }}">💬 AI に相談する</a>
+  </div>
+</section>
+{% if error %}
+<section class="card err-card"><h2>入力が空です</h2><p style="margin:0">{{ error }}</p></section>
+{% elif result and result.article %}
+<section class="card">
+  <p class="sub" style="margin:0 0 4px">あなたの質問:<b style="color:var(--ink)">{{ q }}</b></p>
+  <span class="tag">公式情報</span>{% if result.article.kind == 'event' %}<span class="tag ev">イベント</span>{% endif %}
+  <p class="ans">{{ result.text }}</p>
+  <dl class="meta">
+    <div><dt>出典</dt><dd>{{ result.article.source }}</dd></div>
+    <div><dt>更新日</dt><dd>{{ result.article.updated }}</dd></div>
+    <div><dt>回答方法</dt><dd>{{ result.mode }}({{ result.seconds }}秒)</dd></div>
+  </dl>
+  <p class="sub" style="margin-bottom:0"><a href="{{ url_for('info_detail', aid=result.article.id) }}">この公式情報を詳しく見る</a></p>
+</section>
+<section class="card"><p style="margin:0" class="sub">解決しませんでしたか?</p>
+  <a class="btn ghost small" style="margin-top:8px" href="{{ url_for('board_new', title=q[:60]) }}">掲示板で住民に質問する</a></section>
+{% elif result %}
+<section class="card err-card">
+  <h2>公式情報が見つかりません</h2>
+  <p style="margin:0 0 10px">「{{ q }}」に合う公式情報がありませんでした。</p>
+  <a class="btn small" href="{{ url_for('board_new', title=q[:60]) }}">掲示板で住民に質問する</a>
+</section>
+{% endif %}
+{% endblock %}

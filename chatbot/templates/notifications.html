@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}通知{% endblock %}
+{% block body %}
+<section class="card"><h2>通知</h2>
+{% if rows %}<ul class="list">{% for n in rows %}<li class="{{ 'new-n' if not n.is_read else '' }}"><a class="t" href="{{ n.link }}">{{ n.text }}</a><div class="sub">{{ n.created }}</div></li>{% endfor %}</ul>
+{% else %}<p style="margin:0">通知はありません。</p>{% endif %}
+</section>
+{% endblock %}

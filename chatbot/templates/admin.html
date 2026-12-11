@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}更新管理{% endblock %}
+{% block body %}
+<section class="card"><h2>通報された投稿({{ reports|length }}件)</h2>
+{% if reports %}<table><tr><th>種類</th><th>内容</th><th>理由</th><th></th></tr>
+{% for r in reports %}<tr><td>{{ '質問' if r.kind=='question' else '回答' }}</td><td>{{ r.text }}</td><td>{{ r.reason }}</td>
+<td><form method="post" action="{{ url_for('admin_report', rid=r.id) }}"><button class="small danger" name="action" value="hide" type="submit">非表示</button><button class="small ghost" style="margin-top:4px" name="action" value="ok" type="submit">問題なし</button></form></td></tr>{% endfor %}</table>
+{% else %}<p class="sub" style="margin:0">未処理の通報はありません。</p>{% endif %}</section>
+<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">公式情報の管理</h2><a class="btn small" href="{{ url_for('admin_article') }}">新規登録</a></div>
+<table><tr><th>種類</th><th>テーマ</th><th>更新日</th><th></th></tr>
+{% for a in arts %}<tr><td>{{ 'イベント' if a.kind=='event' else '生活ルール' }}</td><td>{{ a.topic }}</td><td>{{ a.updated }}</td><td><a href="{{ url_for('admin_article', aid=a.id) }}">編集</a></td></tr>{% endfor %}</table></section>
+<section class="card"><h2>クーポン・広告の掲載管理</h2>
+<table><tr><th>店</th><th>クーポン</th><th>掲載期間</th><th></th></tr>
+{% for c in cps %}<tr><td>{{ c.shop }}</td><td>{{ c.title }}</td><td>{{ c.start_date }}〜{{ c.end_date }}{% if c.end_date < today %}(終了){% endif %}</td>
+<td><form method="post" action="{{ url_for('admin_coupon_delete', cid=c.id) }}"><button class="small danger" type="submit">削除</button></form></td></tr>{% endfor %}</table>
+<form method="post" action="{{ url_for('admin_coupon') }}">
+  <label>店名</label><input type="text" name="shop">
+  <label>クーポン名</label><input type="text" name="title">
+  <label>内容</label><textarea name="detail" style="min-height:60px"></textarea>
+  <label>掲載開始日(例:2026-12-10)</label><input type="text" name="start_date" value="{{ today }}">
+  <label>掲載終了日</label><input type="text" name="end_date">
+  <button class="block" type="submit">クーポンを登録する</button>
+</form></section>
+<section class="card"><h2>質問の履歴(直近20件)</h2>
+{% if logs %}<table><tr><th>質問</th><th>方法</th><th>秒</th></tr>{% for l in logs %}<tr><td>{{ l.question }}</td><td>{{ l.mode }}</td><td>{{ l.seconds }}</td></tr>{% endfor %}</table>
+{% else %}<p class="sub" style="margin:0">まだありません。</p>{% endif %}</section>
+{% endblock %}

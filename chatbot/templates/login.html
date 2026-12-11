@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card">
+  <h2>ログイン・はじめて使う</h2>
+  <form method="post">
+    <label for="nickname" style="margin-top:0">ニックネーム(本名は不要です)</label>
+    <input type="text" id="nickname" name="nickname" maxlength="20" required>
+    <label for="role">あなたは?</label>
+    <select id="role" name="role">
+      <option value="newcomer">転入者(質問したい)</option>
+      <option value="resident">居住者(質問に答えたい)</option>
+      <option value="staff">更新担当者(情報を更新する)</option>
+    </select>
+    <label for="code">更新担当者コード(更新担当者のみ)</label>
+    <input type="text" id="code" name="code" autocomplete="off">
+    <p class="sub"><label style="display:flex;gap:8px;font-weight:400;margin:0"><input type="checkbox" name="agree"> <span><a href="{{ url_for('terms') }}" target="_blank">利用規約</a>に同意します</span></label></p>
+    <button class="block" type="submit">ログイン</button>
+  </form>
+  <p class="sub" style="margin-bottom:0">試作版のため、Gmail でのログインは未対応です。ニックネームだけで利用できます。</p>
+</section>
+{% endblock %}

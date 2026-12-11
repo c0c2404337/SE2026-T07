@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}プロフィール{% endblock %}
+{% block body %}
+<section class="card"><h2>プロフィール</h2>
+<p style="margin:0"><span class="tag {{ 'res' if me.role=='resident' else ('stf' if me.role=='staff' else 'new') }}">{{ ROLE[me.role] }}</span><b>{{ me.nickname }}</b></p>
+<p class="sub">投稿した回答:{{ stats.n }}件 / 「役に立った」の合計:{{ stats.r }}</p>
+<form method="post">
+  <label for="bio">ひとこと(200文字まで)</label>
+  <textarea id="bio" name="bio" maxlength="200">{{ me.bio }}</textarea>
+  <label for="line_id">LINE の通知先 ID(任意)</label>
+  <input type="text" id="line_id" name="line_id" maxlength="60" value="{{ me.line_id }}">
+  <p class="sub">{% if line_ready %}設定すると、通知を LINE にも送ります。{% else %}LINE 連携は準備中です。アプリ内の通知は使えます。{% endif %}</p>
+  <button class="block" type="submit">保存する</button>
+</form></section>
+{% endblock %}
