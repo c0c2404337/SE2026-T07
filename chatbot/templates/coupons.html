@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}クーポン{% endblock %}
+{% block body %}
+<section class="card"><h2>地域のお店のクーポン</h2>
+{% if rows %}<ul class="list">{% for c in rows %}<li><b>{{ c.shop }}</b>:{{ c.title }}<div class="pre">{{ c.detail }}</div><div class="sub">掲載期間 {{ c.start_date }} 〜 {{ c.end_date }}</div></li>{% endfor %}</ul>
+{% else %}<p style="margin:0">現在、掲載中のクーポンはありません。</p>{% endif %}
+</section>
+{% endblock %}

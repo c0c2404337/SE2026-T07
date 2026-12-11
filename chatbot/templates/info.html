@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}公式情報 | 八王子 くらし相談{% endblock %}
+{% block body %}
+<section class="card">
+  <h2>公式情報を探す</h2>
+  <form method="get">
+    <input type="text" name="kw" value="{{ kw }}" placeholder="キーワード(例:ごみ)">
+    <select name="kind" style="margin-top:8px" onchange="this.form.submit()">
+      <option value="" {% if not kind %}selected{% endif %}>すべて</option>
+      <option value="rule" {% if kind=='rule' %}selected{% endif %}>生活ルール</option>
+      <option value="event" {% if kind=='event' %}selected{% endif %}>イベント</option>
+    </select>
+    <button type="submit">検索</button>
+    {% if kw or kind %}<a class="btn ghost" href="{{ url_for('info') }}">条件をクリア</a>{% endif %}
+  </form>
+</section>
+<section class="card">
+  <p class="sub" style="margin-top:0">{{ rows|length }}件{% if kw %}(「{{ kw }}」で検索){% endif %}</p>
+  {% if rows %}<ul class="list">
+  {% for a in rows %}<li class="item">
+    <a class="tag {% if a.kind=='event' %}ev{% endif %}" style="text-decoration:none" href="{{ url_for('info', kind=a.kind) }}">{{ 'イベント' if a.kind=='event' else '生活ルール' }}</a>
+    <a class="t" href="{{ url_for('info_detail', aid=a.id) }}">{{ a.topic }} ›</a>
+    <a class="pre body-link" href="{{ url_for('info_detail', aid=a.id) }}">{{ a.content }}</a>
+    <div class="sub">出典:{{ a.source }} / 更新日:{{ a.updated }}</div>
+  </li>{% endfor %}</ul>
+  {% else %}<p style="margin:0">該当する公式情報がありません。</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card"><h2>質問を投稿する</h2>
+<form method="post">
+  <label for="title" style="margin-top:0">タイトル(60文字まで)</label>
+  <input type="text" id="title" name="title" maxlength="60" value="{{ title }}" required>
+  <label for="body">内容</label>
+  <textarea id="body" name="body" maxlength="1000" required></textarea>
+  <p class="sub">本名・住所・電話番号などは書かないでください。</p>
+  <button class="block" type="submit">投稿する</button>
+</form></section>
+{% endblock %}

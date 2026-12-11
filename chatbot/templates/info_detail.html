@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card">
+  <span class="tag {% if a.kind=='event' %}ev{% endif %}">{{ 'イベント' if a.kind=='event' else '生活ルール' }}</span>
+  <h2 style="display:inline">{{ a.topic }}</h2>
+  <p class="ans">{{ a.content }}</p>
+  <dl class="meta"><div><dt>出典</dt><dd>{{ a.source }}</dd></div><div><dt>更新日</dt><dd>{{ a.updated }}</dd></div></dl>
+</section>
+<section class="card"><h2>更新履歴</h2>
+  {% if hist %}<table><tr><th>更新日</th><th>担当者</th><th>内容</th></tr>
+  {% for h in hist %}<tr><td>{{ h.updated }}</td><td>{{ h.editor }}</td><td>{{ h.note }}</td></tr>{% endfor %}</table>
+  {% else %}<p class="sub" style="margin:0">履歴はまだありません。</p>{% endif %}
+</section>
+{% endblock %}
